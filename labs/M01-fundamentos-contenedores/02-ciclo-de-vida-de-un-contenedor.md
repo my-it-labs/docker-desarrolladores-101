@@ -81,15 +81,15 @@ CONTAINER ID   IMAGE               COMMAND                  CREATED             
 697ba8f36358   nginx:1.27-alpine   "/docker-entrypoint.…"   Less than a second ago   Created             m01-02-web
 ```
 
-`docker inspect` devuelve toda la información del contenedor en JSON; con `--format` se extraen tres campos: el estado, el PID del proceso en el anfitrión y la IP.
+`docker inspect` devuelve toda la información del contenedor en JSON; con `--format` se extraen tres campos: el estado, el PID del proceso en el anfitrión y la IP en la red `bridge` (entre comillas: `""` es que no tiene).
 
 ```bash
 # Estado, PID e IP del contenedor
-docker inspect m01-02-web --format 'estado={{.State.Status}} pid={{.State.Pid}} ip={{.NetworkSettings.IPAddress}}'
+docker inspect m01-02-web --format 'estado={{.State.Status}} pid={{.State.Pid}} ip={{json .NetworkSettings.Networks.bridge.IPAddress}}'
 ```
 
 ```text
-estado=created pid=0 ip=
+estado=created pid=0 ip=""
 ```
 
 **Cómo se lee:** el estado `Created` y el `pid=0` dicen que el contenedor existe pero no hay ningún proceso. Sin proceso tampoco hay IP: la red se conecta al arrancar. Los `ID` largo y corto (`697ba8f36358`) son el mismo identificador.
@@ -117,13 +117,13 @@ CONTAINER ID   IMAGE               COMMAND                  CREATED             
 
 ```bash
 # Estado, PID e IP del contenedor
-docker inspect m01-02-web --format 'estado={{.State.Status}} pid={{.State.Pid}} ip={{.NetworkSettings.IPAddress}}'
+docker inspect m01-02-web --format 'estado={{.State.Status}} pid={{.State.Pid}} ip={{json .NetworkSettings.Networks.bridge.IPAddress}}'
 ```
 
 **Resultado** (el PID y la IP dependen de la máquina y de los contenedores que haya en marcha):
 
 ```text
-estado=running pid=184369 ip=172.17.0.3
+estado=running pid=184369 ip="172.17.0.3"
 ```
 
 **Cómo se lee:** `Up` y `running` son el mismo estado visto por dos comandos. `80/tcp` en `PORTS` es el puerto en el que escucha nginx **dentro** del contenedor; no está publicado hacia fuera (eso se trabaja en el lab 04). El PID es el número del proceso en el anfitrión.
@@ -209,11 +209,11 @@ CONTAINER ID   IMAGE               COMMAND                  CREATED         STAT
 
 ```bash
 # Estado, código de salida, PID e IP
-docker inspect m01-02-web --format 'estado={{.State.Status}} salida={{.State.ExitCode}} pid={{.State.Pid}} ip={{.NetworkSettings.IPAddress}}'
+docker inspect m01-02-web --format 'estado={{.State.Status}} salida={{.State.ExitCode}} pid={{.State.Pid}} ip={{json .NetworkSettings.Networks.bridge.IPAddress}}'
 ```
 
 ```text
-estado=exited salida=0 pid=0 ip=
+estado=exited salida=0 pid=0 ip=""
 ```
 
 **Cómo se lee:** `Exited (0)`: nginx ha terminado ordenadamente (código 0). Sin proceso, el PID vuelve a 0 y la IP se libera. El contenedor conserva su ID, su nombre, su configuración y su capa escribible.
@@ -231,11 +231,11 @@ m01-02-web
 
 ```bash
 # Estado, PID e IP tras el nuevo arranque
-docker inspect m01-02-web --format 'estado={{.State.Status}} pid={{.State.Pid}} ip={{.NetworkSettings.IPAddress}}'
+docker inspect m01-02-web --format 'estado={{.State.Status}} pid={{.State.Pid}} ip={{json .NetworkSettings.Networks.bridge.IPAddress}}'
 ```
 
 ```text
-estado=running pid=185010 ip=172.17.0.3
+estado=running pid=185010 ip="172.17.0.3"
 ```
 
 **Cómo se lee:** el ID del contenedor es el mismo (`697ba8f36358`), pero el PID ha cambiado de `184369` a `185010`: es un **proceso nuevo** en el mismo contenedor. La IP coincide en este caso porque nadie ha ocupado la anterior, pero no está garantizado: un contenedor no se debe localizar por su IP.

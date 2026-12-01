@@ -2,7 +2,7 @@
   "name": "Docker para desarrolladores",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": { "disableIp6tables": true }
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "version": "28.5.1", "disableIp6tables": true }
   },
   "postCreateCommand": "bash scripts/instalar-entorno.sh",
   "postStartCommand": "bash scripts/red-docker-codespace.sh || true; bash scripts/kind-net-fix.sh || true; bash scripts/arrancar-ssh.sh || true",

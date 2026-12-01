@@ -297,9 +297,11 @@ con el commit completo, `org.opencontainers.image.source` con la URL de tu fork�
 2. Ábrelo: muestra las etiquetas `main` y `sha-<commit>` sobre la misma versión, y el comando
    `docker pull ghcr.io/<tu-usuario>/m06-saludos:main`.
 
-Un paquete nuevo de GHCR es **privado**. Para descargarlo desde el Codespace sin iniciar sesión,
-hazlo público en **Package settings** → **Change visibility** → **Public**. Después, desde la
-terminal (cambia `<tu-usuario>` por tu usuario de GitHub en minúsculas):
+El paquete queda enlazado a tu fork (por la etiqueta `org.opencontainers.image.source`) y hereda su
+visibilidad: como el fork es público, el paquete también, y se descarga sin iniciar sesión. Si en tu
+caso sale **privado** (por ejemplo, porque el repositorio es privado), hazlo público en **Package
+settings** → **Change visibility** → **Public**. Desde la terminal (cambia `<tu-usuario>` por tu
+usuario de GitHub en minúsculas):
 
 ```bash
 # Descarga la imagen que ha publicado el pipeline

@@ -403,6 +403,11 @@ docker build -f solucion/Dockerfile.venv -t saludos-dev:m03-02-venv .
 <summary>Ver solución</summary>
 
 ```bash
+# Libera el 8032: quita el contenedor de desarrollo de los pasos anteriores
+docker rm -f m03-bind-dev
+```
+
+```bash
 # Tu carpeta sobre /app con la imagen que instala en /app/.venv
 docker run -d --name m03-bind-venv -p 8032:8000 -v "$PWD":/app saludos-dev:m03-02-venv flask --app app run --debug --host 0.0.0.0 --port 8000
 ```

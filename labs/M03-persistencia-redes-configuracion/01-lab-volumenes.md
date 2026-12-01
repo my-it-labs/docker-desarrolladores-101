@@ -469,6 +469,12 @@ docker volume rm $VOL
 <summary>Ver solución</summary>
 
 ```bash
+# Empieza de cero: sin contenedor ni volumen
+docker rm -f m03-volumenes-db
+docker volume rm m03-volumenes-datos
+```
+
+```bash
 # Volumen con nombre + datos.sql montado como script de inicialización
 docker volume create m03-volumenes-datos
 docker run -d --name m03-volumenes-db -e POSTGRES_USER=curso -e POSTGRES_PASSWORD=curso -e POSTGRES_DB=curso -v m03-volumenes-datos:/var/lib/postgresql/data -v "$PWD/datos.sql":/docker-entrypoint-initdb.d/datos.sql:ro postgres:16-alpine

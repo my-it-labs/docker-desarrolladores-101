@@ -33,6 +33,8 @@ docker rm -f m02-06-api m02-06-api-nueva
 docker rmi $(docker image ls saludos-m02-06 --format '{{.Repository}}:{{.Tag}}')
 ```
 
+Si no hay ninguna, `docker rmi` responde `requires at least 1 argument`: no había nada que borrar.
+
 ```bash
 # Entra en la carpeta del ejercicio
 cd /workspaces/docker-desarrolladores-101/ejercicios/M02-06-etiquetas-y-versiones
