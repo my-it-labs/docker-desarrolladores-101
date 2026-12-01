@@ -1,0 +1,11 @@
+# Solución del reto: el token solo vive en la etapa de construcción
+# Etapa de construcción: usa el token y prepara lo que la imagen final necesita
+FROM python:3.12-slim AS construccion
+COPY token.txt /tmp/token.txt
+RUN test -s /tmp/token.txt && echo "paquete privado descargado" > /tmp/paquete.txt
+
+# Imagen final: solo se lleva el resultado, no el token
+FROM python:3.12-slim
+WORKDIR /app
+COPY --from=construccion /tmp/paquete.txt .
+CMD ["python", "-c", "print('imagen lista')"]

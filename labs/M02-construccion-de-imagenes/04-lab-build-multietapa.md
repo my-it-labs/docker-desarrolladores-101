@@ -438,6 +438,8 @@ por `FROM scratch`. Constrúyelo como `saludos-go:m02-04-scratch`, compara su ta
 <details>
 <summary>Ver solución</summary>
 
+El segundo `FROM` queda así (el fichero completo está en `solucion/Dockerfile.scratch`):
+
 ```dockerfile
 FROM scratch
 ```

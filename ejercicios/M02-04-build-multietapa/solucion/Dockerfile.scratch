@@ -1,0 +1,16 @@
+# Solución del reto: la misma compilación, con la etapa final sobre scratch (imagen vacía)
+
+# --- Etapa 1: compilación (SDK de Go completo) ---
+FROM golang:1.23-alpine AS compilacion
+WORKDIR /src
+COPY go.mod main.go ./
+# Binario estático: sin dependencias de bibliotecas C del sistema
+RUN CGO_ENABLED=0 go build -o /saludos .
+
+# --- Etapa 2: ejecución (solo el binario, sin sistema de ficheros base) ---
+FROM scratch
+# Copia el binario desde la etapa de compilación; nada más pasa a esta imagen
+COPY --from=compilacion /saludos /saludos
+EXPOSE 8000
+# scratch no define usuario: el proceso corre como root (UID 0)
+ENTRYPOINT ["/saludos"]

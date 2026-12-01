@@ -386,7 +386,7 @@ stat -c '%A %n' secretos/db_password.txt
 -rw-rw-r-- secretos/db_password.txt
 ```
 
-(o `-rw-r--r--`, según la configuración de tu terminal). Restríngelo a tu usuario:
+(en el Codespace también puede salir `-rw-rw-rw-`, o `-rw-r--r--` en otros equipos: depende de cómo y dónde se cree el fichero). En todos los casos, los demás usuarios pueden leerlo. Restríngelo a tu usuario:
 
 ```bash
 # Solo lectura y escritura para el propietario

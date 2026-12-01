@@ -6,7 +6,7 @@ services:
     build: .                      # construye la imagen con el Dockerfile de esta carpeta
     image: mensajes:m04-01        # y le pone este nombre
     ports:
-      - "8041:8000"               # puerto del host : puerto del contenedor
+      - "${PUERTO_API:-8041}:8000"  # puerto del host (8041 o PUERTO_API, reto) : puerto del contenedor
     environment:
       DATABASE_URL: postgresql://curso:curso@db:5432/curso
     networks:

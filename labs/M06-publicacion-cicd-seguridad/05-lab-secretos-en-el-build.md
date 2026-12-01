@@ -489,7 +489,7 @@ si está en la etapa intermedia.
 <details>
 <summary>Ver solución</summary>
 
-`Dockerfile.etapas`:
+`Dockerfile.etapas` (también en `solucion/Dockerfile.etapas`):
 
 ```dockerfile
 # Etapa de construcción: usa el token y prepara lo que la imagen final necesita
