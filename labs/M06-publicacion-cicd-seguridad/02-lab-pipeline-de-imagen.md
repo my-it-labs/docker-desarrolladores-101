@@ -215,9 +215,9 @@ Los pasos, en orden; si uno falla, los siguientes no se ejecutan:
       - name: Pruebas (pytest en contenedor)        # 1. el comando del paso 2
       - name: Construir la imagen                   # 2. docker build -t m06-saludos:ci
       - name: Escanear con Trivy                    # 3. el comando del paso 4
-      - name: Calcular etiquetas                    # 4. docker/metadata-action@v5.6.1
-      - name: Iniciar sesión en GHCR                # 5. docker/login-action@v3.3.0
-      - name: Construir y publicar                  # 6. docker/build-push-action@v6.10.0
+      - name: Calcular etiquetas                    # 4. docker/metadata-action@v6.2.0
+      - name: Iniciar sesión en GHCR                # 5. docker/login-action@v4.8.0
+      - name: Construir y publicar                  # 6. docker/build-push-action@v7.4.0
 ```
 
 El paso 4 calcula los nombres de la imagen y sus etiquetas OCI a partir del evento de Git:
@@ -234,7 +234,7 @@ El paso 4 calcula los nombres de la imagen y sus etiquetas OCI a partir del even
 
 El paso 5 [inicia sesión](../glosario/06-publicacion-seguridad.md#docker-login) con `${{ secrets.GITHUB_TOKEN }}`, un token que GitHub crea para la ejecución
 y que caduca al terminar: no hay contraseña guardada en ningún sitio. Las acciones van con versión
-fijada (`@v5.6.1`) para que el pipeline no cambie solo cuando sus autores publiquen otra.
+fijada (`@v6.2.0`) para que el pipeline no cambie solo cuando sus autores publiquen otra.
 
 ### 6 — Activar Actions en tu fork
 
@@ -402,7 +402,7 @@ repositorio), `org.opencontainers.image.revision` (el commit) y `org.opencontain
 (`main` en un push a la rama). Compáralas con las que pusiste a mano con `--label` en el lab anterior.
 
 **¿Qué hace cada acción?** Cada `uses:` es un repositorio de GitHub en una versión concreta. Abre
-`https://github.com/docker/metadata-action/tree/v5.6.1` y busca en su README los tipos de etiqueta
+`https://github.com/docker/metadata-action/tree/v6.2.0` y busca en su README los tipos de etiqueta
 (`type=sha`, `type=ref`, `type=semver`, `type=raw`).
 
 ## Experimenta
@@ -513,7 +513,7 @@ commit ─► pruebas ─► build ─► escaneo ─► etiquetas ─► login 
 | Credenciales de corta duración y mínimo permiso | `GITHUB_TOKEN` con `contents: read` y `packages: write` |
 | [Etiqueta inmutable](../glosario/06-publicacion-seguridad.md#etiqueta-inmutable) por commit | `sha-<commit>` y `org.opencontainers.image.revision` |
 | Desarrollo y estable separados | `main` en cada push; `1.0.0` y `estable` con una etiqueta `v1.0.0` |
-| Dependencias del pipeline fijadas | `@v5.6.1`, `aquasec/trivy:0.58.1`, `python:3.12-slim` |
+| Dependencias del pipeline fijadas | `@v6.2.0`, `aquasec/trivy:0.58.1`, `python:3.12-slim` |
 | Solo se ejecuta cuando toca | Filtro `paths` |
 
 ### Dónde se rompe y cómo lo has detectado

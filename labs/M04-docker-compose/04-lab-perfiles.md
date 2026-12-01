@@ -266,11 +266,14 @@ curl -sS -X POST localhost:8044/mensajes -H 'Content-Type: application/json' -d 
 
 Ahora en el navegador:
 
-1. En el panel inferior de VS Code, abre la pestaña **PUERTOS** y pulsa el globo («Abrir en el navegador») del puerto `8144`.
-2. En **System**, elige `PostgreSQL` (por defecto sale `MySQL / MariaDB`).
-3. Deja **Server** en `db`.
-4. En **Username** escribe `curso`; en **Password**, `curso`; en **Database**, `curso`.
+1. En el panel inferior de VS Code, abre la pestaña **Puertos** (**Ports** si VS Code está en inglés) y pulsa el globo («Abrir en el navegador») del puerto `8144`.
+2. En **Motor de base de datos**, elige `PostgreSQL` (por defecto sale `MySQL / MariaDB`).
+3. Deja **Servidor** en `db`.
+4. En **Usuario** escribe `curso`; en **Contraseña**, `curso`; en **Base de datos**, `curso`.
 5. Pulsa **Login**.
+
+Adminer sale en el idioma de tu navegador; en inglés, los campos son **System**, **Server**,
+**Username**, **Password** y **Database**. El idioma se cambia arriba a la izquierda, en **Idioma**.
 6. En la lista de tablas de la izquierda, pulsa `mensajes` y después **Select data**.
 
 **Resultado esperado:** una tabla con la fila `1 | Visto desde Adminer`.
@@ -582,7 +585,7 @@ docker rmi mensajes:m04-04
 | `docker compose up -d` no arranca Adminer | Es lo esperado: su perfil no está activo | `docker compose --profile herramientas up -d` |
 | `Network m04-04-perfiles_default  Resource is still in use` al hacer `down` | Un servicio de un perfil sigue encendido y `down` sin perfil no lo ve | `docker compose --profile herramientas down` (o `--profile '*'`) |
 | `Bind for 0.0.0.0:8144 failed: port is already allocated` | Quedó vivo un Adminer de una pasada anterior o de la solución (proyecto `m04-04-solucion`) | `docker compose ls` y `docker compose -p m04-04-solucion --profile '*' down -v` |
-| Adminer responde `Connection refused` al pulsar **Login** | En **System** sigue `MySQL / MariaDB`: intenta hablar MySQL con `db` | Elige `PostgreSQL` antes de pulsar **Login** |
+| Adminer responde `Connection refused` al pulsar **Login** | En **Motor de base de datos** (**System**) sigue `MySQL / MariaDB`: intenta hablar MySQL con `db` | Elige `PostgreSQL` antes de pulsar **Login** |
 | `docker compose run semilla` deja contenedores `m04-04-perfiles-semilla-run-…` en `Exited (0)` en `ps -a` | Falta `--rm`; y `down` no borra los contenedores de `run` | `docker compose run --rm semilla`; borra los que sobren con `docker compose --profile '*' down --remove-orphans` |
 | `COMPOSE_PROFILES` parece no hacer nada | La exportaste en otra terminal | Ponla delante del comando o `export COMPOSE_PROFILES=herramientas` en la terminal que usas |
 | Desde la terminal la API responde, pero Adminer o la API no llegan a `db` (timeout) | Reglas de red de Docker del Codespace que bloquean las redes de Compose | `bash scripts/red-docker-codespace.sh` desde la raíz del repositorio (ver abajo) |

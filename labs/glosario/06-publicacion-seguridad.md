@@ -234,7 +234,7 @@ Relacionado: [GitHub Actions](#github-actions), [puerta de escaneo](#puerta-de-e
 que lo lanzan, sus jobs y sus pasos; los pasos pueden usar acciones publicadas
 (`docker/metadata-action`, `docker/login-action`).
 
-**En el curso:** `imagen.yml` de M06-02, con acciones fijadas por versión (`@v5.6.1`) y Trivy por
+**En el curso:** `imagen.yml` de M06-02, con acciones fijadas por versión (`@v6.2.0`) y Trivy por
 imagen (`aquasec/trivy:0.58.1`).
 
 **Dónde se rompe:** acciones sin versión fijada: el pipeline cambia sin que nadie toque el YAML.

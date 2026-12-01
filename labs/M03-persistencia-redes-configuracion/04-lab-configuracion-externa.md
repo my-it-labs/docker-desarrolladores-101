@@ -414,7 +414,16 @@ Recrea el contenedor con `-e APP_DEPURACION=true --env-file prod.env` (el `-e` a
 docker exec m03-config-api cat /config/ajustes.json
 ```
 
-Dependiendo de cómo guarde el editor, el contenedor verá ya el texto nuevo o el antiguo (ver «Errores frecuentes»). Ahora pregunta a la API:
+```text
+{
+  "saludo": "Bienvenido, versión 2 del fichero",
+  "max_tareas": 25
+}
+```
+
+El contenedor ya ve el texto nuevo: VS Code guarda sobre el mismo fichero, y el montaje apunta a ese
+fichero. Otros editores guardan creando un fichero nuevo y entonces el contenedor se queda con el
+antiguo (ver «Errores frecuentes»). Ahora pregunta a la API:
 
 ```bash
 # Solo las líneas del saludo

@@ -464,7 +464,7 @@ for i in 1 2 3 4 5 6; do curl -s localhost:8071; done
 **Cómo se lee:** las respuestas vienen de Pods distintos detrás de un único puerto. El reparto es aleatorio, no por turnos: con pocas llamadas puede que un Pod no salga. Repite el bucle y verás aparecer el tercero.
 
 > [!TIP]
-> También puedes abrirlo en el navegador: pestaña **PUERTOS** del panel inferior → icono del globo
+> También puedes abrirlo en el navegador: pestaña **Puertos** (**Ports** si VS Code está en inglés) del panel inferior → icono del globo
 > («Abrir en el navegador») del puerto `8071`. El navegador reutiliza la conexión, así que verás el
 > mismo Pod varias veces seguidas.
 

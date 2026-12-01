@@ -110,7 +110,7 @@ CONTAINER ID   IMAGE                        COMMAND                  CREATED    
 **Cómo se lee:** `0.0.0.0:8014->8080/tcp` es la publicación: cualquier conexión al `8014` del Codespace llega al `8080` del contenedor (`[::]` es lo mismo en IPv6). `8443/tcp` aparece sin flecha: la imagen lo declara pero no lo has publicado.
 
 > [!TIP]
-> En la pestaña **PUERTOS** del panel inferior de VS Code aparece el `8014`. Con el icono del globo («Abrir en el navegador») ves el mismo JSON en el navegador.
+> En la pestaña **Puertos** (**Ports** si VS Code está en inglés) del panel inferior de VS Code aparece el `8014`. Al pasar el ratón por su **Dirección reenviada** aparece el icono del globo («Abrir en el navegador»): con él ves el mismo JSON en una pestaña nueva. Codespaces reenvía automáticamente cada puerto que publica un contenedor; la visibilidad es **Private** (solo tú, con tu sesión de GitHub).
 
 ### 4 — Llamar al servicio
 

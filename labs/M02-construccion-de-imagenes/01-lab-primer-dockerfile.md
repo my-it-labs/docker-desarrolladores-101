@@ -257,7 +257,7 @@ curl -s localhost:8021/saludo/Ana
 
 **Cómo se lee:** la petición entra por el 8021 del Codespace, Docker la reenvía al 8000 del
 contenedor y gunicorn la entrega a Flask. También puedes abrirla en el navegador: pestaña
-**PUERTOS** del panel inferior → icono del globo («Abrir en el navegador») del puerto `8021` y añade
+**Puertos** (**Ports** en inglés) del panel inferior → icono del globo («Abrir en el navegador») del puerto `8021` y añade
 `/saludo/Ana` a la URL.
 
 ### 7 — Borrar el contenedor y volver a arrancar desde la imagen

@@ -284,7 +284,7 @@ curl -s localhost:8041/mensajes
 [{"id":1,"texto":"Hola desde Compose"}]
 ```
 
-También puedes abrir la pestaña **PUERTOS** del panel inferior y pulsar el globo («Abrir en el
+También puedes abrir la pestaña **Puertos** (**Ports** si VS Code está en inglés) del panel inferior y pulsar el globo («Abrir en el
 navegador») del puerto `8041`, y añadir `/mensajes` a la dirección.
 
 ### 8 — Leer los logs de un servicio
